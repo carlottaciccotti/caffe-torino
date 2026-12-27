@@ -43,7 +43,7 @@ function mostraMappa(tappe) {
     }).addTo(carta);
 
     const stile = getComputedStyle(document.documentElement);
-    L.polyline(punti, { color: stile.getPropertyValue("--rich-wine").trim(), weight: 3, dashArray: "6 8" }).addTo(carta);
+    L.polyline(punti, { color: stile.getPropertyValue("--vinaccia").trim(), weight: 3, dashArray: "6 8" }).addTo(carta);
     tappe.forEach((tappa, indice) => {
       const icona = L.divIcon({ className: "numero", html: String(indice + 1), iconSize: [38, 38] });
       L.marker(punti[indice], { icon: icona, title: tappa.nome, alt: `Tappa ${indice + 1}: ${tappa.nome}` })

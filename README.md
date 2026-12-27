@@ -48,9 +48,9 @@ Il resoconto è in `progettazione/resoconto-ai.md`.
 | Foto Caffè San Carlo | [K. Weise](https://commons.wikimedia.org/wiki/File:Caff%C3%A9San_CarloTo.jpg) | CC BY-SA 4.0 |
 | Foto Baratti & Milano | [Enryonthecloud](https://commons.wikimedia.org/wiki/File:Baratti_Milano1.jpg) | Pubblico dominio |
 | Foto Caffè Mulassano | [Herbert wie](https://commons.wikimedia.org/wiki/File:Caff%C3%A8_Mulassano_Piazza_Castello_Torino_Italien.jpg) | CC BY-SA 4.0 |
-| Foto del bicerin | [Gartxoak](https://commons.wikimedia.org/wiki/File:Bicerin_a_Torino.jpg) | CC BY-SA 4.0 |
+| Foto della sala di Baratti & Milano (Home) | [Salvatore Costa](https://commons.wikimedia.org/wiki/File:Baratti_%26_Milano_in_Turino.jpg) | CC BY-SA 2.0 |
 | Testi di approfondimento | [Wikipedia](https://it.wikipedia.org/) | CC BY-SA 4.0 |
 | Mappa e coordinate | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL |
 | Raleway e Lora | [Google Fonts](https://fonts.google.com/) | SIL Open Font License |
 
-Le foto sono caricate da Wikimedia Commons e ritagliate dalla pagina. Le illustrazioni in `assets/` sono originali, realizzate con l'AI per questo progetto.
+Le foto sono caricate da Wikimedia Commons e ritagliate dalla pagina. Le illustrazioni dei locali, le icone e la cornice sono originali, realizzate con l'AI per questo progetto. Il panorama di Torino (`assets/torino-panorama.webp`) è ricavato dalla bozza grafica del progetto.

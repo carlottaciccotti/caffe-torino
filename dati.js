@@ -55,7 +55,9 @@ function creaScheda(locale) {
     immagine.height = 960;
     immagine.loading = "lazy";
     immagine.src = locale.immagine;
-    scheda.append(immagine);
+    const cornice = crea("div", "cornice");
+    cornice.append(immagine);
+    scheda.append(cornice);
   }
 
   scheda.append(

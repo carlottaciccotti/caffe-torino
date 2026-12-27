@@ -16,4 +16,10 @@ Strumenti: ChatGPT (GPT-6 Luna) per l'idea iniziale; Claude (Opus 5.6) per il pr
 - **Come è stato verificato:** pagine provate a 375, 768 e 1280 px senza scorrimento orizzontale; un solo h1 per pagina; navigazione con Tab e focus visibile; caricamento, dati, nessun dato ed errore provati uno alla volta; errore di Wikipedia e della mappa simulati, con il resto della pagina funzionante.
 - **Problemi e soluzioni:** le foto apparivano allungate per l'altezza indicata nell'HTML; corretto con `height: auto` nel CSS.
 - **Collegamento del foglio:** ho pubblicato il foglio sul web; l'AI ha inserito gli indirizzi CSV in `dati.js` e verificato che i dati pubblicati siano identici alle copie in `dati/` e leggibili da un altro sito.
-- **Da completare:** pubblicare su GitHub Pages e ripetere i controlli sul sito pubblico.
+- **Pubblicazione:** ho caricato i file nella repository e attivato GitHub Pages. Al primo tentativo i file erano finiti in una sottocartella: li ho spostati nella cartella principale. Sul sito pubblico funzionano dati, immagini, mappa e API di Wikipedia.
+
+## Sessione 3
+- **Che cosa ho chiesto:** di cambiare la palette e lo stile seguendo una mia bozza grafica, con il profilo di Torino in fondo alla pagina.
+- **Che cosa ho usato:** i colori letti dalla bozza (crema, vinaccia, espresso, oro, bronzo), la sua struttura per l'apertura della Home e il suo panorama di Torino.
+- **Che cosa è stato modificato o scartato:** eliminati la palette Champagne, le fasce scure e le immagini ad arco; aggiunti cornici con angoli rientranti, filetti con il rombo e due riquadri d'ingresso; al posto della foto della bozza c'è una foto reale di Baratti & Milano con licenza libera; aggiornata la moodboard.
+- **Come è stato verificato:** ripetute le prove a 375, 768 e 1280 px, gli stati dei dati, gli errori simulati di mappa e Wikipedia e la navigazione con Tab.

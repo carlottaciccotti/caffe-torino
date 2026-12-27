@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,26 +27,44 @@
   <main id="contenuto" tabindex="-1">
     <section class="contenitore apertura">
       <div>
-        <h1>Torino si racconta al tavolino</h1>
-        <p class="guida">Un atlante dei caffè storici della città: dove sono, quando sono nati e che cosa ordinare.</p>
-        <p class="azioni"><a class="pulsante" href="atlante.html">Scopri i locali</a> <a href="itinerario.html">Segui la passeggiata</a></p>
+        <h1>Torino, un tavolino alla volta</h1>
+        <hr class="filetto corto">
+        <p class="guida">Scopri i caffè storici e i bar tipici di Torino, un viaggio tra tradizione, cultura e sapori che raccontano la città.</p>
+        <p><a class="pulsante" href="atlante.html">Esplora l’Atlante <svg class="freccia" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6H22M17 1l5 5-5 5"/></svg></a></p>
       </div>
-      <figure class="insegna">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Bicerin_a_Torino.jpg/960px-Bicerin_a_Torino.jpg" alt="Un bicerin in un calice di vetro, con gli strati di caffè, cioccolata e crema" width="960" height="1189">
-        <figcaption>Un bicerin da Baratti &amp; Milano. Foto: <a href="https://commons.wikimedia.org/wiki/File:Bicerin_a_Torino.jpg">Gartxoak</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a></figcaption>
+      <figure class="foto-apertura">
+        <div class="cornice"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1280px-Baratti_%26_Milano_in_Turino.jpg" alt="Sala di un caffè storico con lampadari di cristallo, pareti in legno scuro e tavoli con sedie rosse" width="1280" height="960"></div>
+        <figcaption>La sala di Baratti &amp; Milano. Foto: <a href="https://commons.wikimedia.org/wiki/File:Baratti_%26_Milano_in_Turino.jpg">Salvatore Costa</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.it">CC BY-SA 2.0</a></figcaption>
       </figure>
     </section>
 
-    <section class="fascia">
-      <div class="contenitore racconto">
-        <h2>Politica, cioccolato e portici</h2>
-        <div>
-          <p>Nel Settecento i caffè di Torino erano già luoghi per leggere, discutere e incontrarsi. Al Bicerin apre nel 1763, Fiorio nel 1780: il primo davanti a un santuario, il secondo sotto i portici di via Po.</p>
-          <p>Nell’Ottocento ai tavolini si parla di politica. Fiorio è il ritrovo dei nobili, il San Carlo quello degli intellettuali e dei patrioti del Risorgimento.</p>
-          <p>Ogni locale lascia anche qualcosa da assaggiare: il bicerin, il gelato al gianduia, il tramezzino, il Pinguino.</p>
-        </div>
+    <hr class="contenitore filetto">
+
+    <section class="contenitore ingressi">
+      <a class="cornice ingresso" href="atlante.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 28h34v10a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14zM46 31h4a6 6 0 0 1 0 12h-5M5 57h48M22 21q-4-4 0-8M29 21q-4-5 0-11M36 21q-4-4 0-8"/></svg>
+        <span><strong>I locali</strong> Esplora i caffè storici e i bar tipici di Torino, tra atmosfere d’altri tempi, architetture affascinanti e grandi classici.</span>
+        <svg class="freccia" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6H22M17 1l5 5-5 5"/></svg>
+      </a>
+      <a class="cornice ingresso" href="itinerario.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 25 6 20v32l17 6 18-6 17 6V26l-13-4M23 25v33M41 40v12M32 40S20 28 20 18a12 12 0 0 1 24 0c0 10-12 22-12 22z"/><circle cx="32" cy="18" r="4.5"/></svg>
+        <span><strong>L’itinerario</strong> Segui il percorso tra i luoghi più iconici e scopri i quartieri, le storie e i sapori che rendono Torino unica.</span>
+        <svg class="freccia" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6H22M17 1l5 5-5 5"/></svg>
+      </a>
+    </section>
+
+    <hr class="contenitore filetto">
+
+    <section class="contenitore sezione racconto">
+      <h2>Politica, cioccolato e portici</h2>
+      <div>
+        <p>Nel Settecento i caffè di Torino erano già luoghi per leggere, discutere e incontrarsi. Al Bicerin apre nel 1763, Fiorio nel 1780: il primo davanti a un santuario, il secondo sotto i portici di via Po.</p>
+        <p>Nell’Ottocento ai tavolini si parla di politica. Fiorio è il ritrovo dei nobili, il San Carlo quello degli intellettuali e dei patrioti del Risorgimento.</p>
+        <p>Ogni locale lascia anche qualcosa da assaggiare: il bicerin, il gelato al gianduia, il tramezzino, il Pinguino.</p>
       </div>
     </section>
+
+    <hr class="contenitore filetto">
 
     <section class="contenitore sezione">
       <h2>Tre locali da cui cominciare</h2>
@@ -55,11 +73,13 @@
       <p><a href="atlante.html">Vedi tutti i locali nell’Atlante</a></p>
     </section>
 
+    <hr class="contenitore filetto">
+
     <section class="contenitore sezione fonti" id="fonti">
       <h2>Fonti e licenze</h2>
       <ul>
         <li><strong>Fotografie:</strong> Wikimedia Commons. Autore e licenza sono indicati sotto ogni foto; le foto sono ritagliate dalla pagina.</li>
-        <li><strong>Illustrazioni:</strong> disegni originali realizzati per questo progetto.</li>
+        <li><strong>Illustrazioni:</strong> disegni dei locali, icone e cornici originali, realizzati per questo progetto. Il panorama di Torino è ricavato dalla bozza grafica del progetto.</li>
         <li><strong>Testi di approfondimento:</strong> <a href="https://it.wikipedia.org/">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.</li>
         <li><strong>Mappa e coordinate:</strong> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, licenza ODbL.</li>
         <li><strong>Date e indirizzi:</strong> confrontati tra Turismo Torino, Italia.it, Gambero Rosso, Guida Torino e Wikipedia.</li>
@@ -74,6 +94,7 @@
       <p>Torino al tavolino. Progetto didattico per il corso Ipermedia e AI.</p>
       <p><a href="index.html#fonti">Fonti e licenze</a></p>
     </div>
+    <div class="panorama" aria-hidden="true"></div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
