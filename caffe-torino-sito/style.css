@@ -1,0 +1,173 @@
+/* Torino al tavolino: stile condiviso dalle tre pagine.
+   Colori e caratteri sono definiti una volta sola qui sotto. */
+:root {
+  --champagne: #E8CBA4;    /* sfondo principale */
+  --rich-wine: #3A1118;    /* pulsanti, link, fasce */
+  --espresso: #4A2B1D;     /* testo */
+  --antique-gold: #9A6738; /* bordi e decorazioni, mai testo normale */
+  --wood-brown: #24130D;   /* riquadri scuri */
+
+  --font-titoli: 'Raleway', Arial, sans-serif;
+  --font-testo: 'Lora', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 8rem; }
+
+body {
+  margin: 0;
+  background: var(--champagne);
+  color: var(--espresso);
+  font-family: var(--font-testo);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-titoli);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.4rem; }
+p { margin: 0 0 1rem; max-width: 65ch; }
+
+a { color: var(--rich-wine); text-decoration: underline; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--rich-wine); outline-offset: 3px; }
+main:focus { outline: none; }
+
+.contenitore { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.sezione { padding-block: 3rem; }
+.guida { font-size: 1.25rem; }
+.nota { font-size: 0.9375rem; }
+
+.nascosto {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.salta {
+  position: absolute; left: 1rem; top: -6rem; z-index: 2000;
+  padding: 0.75rem 1rem; background: var(--rich-wine); color: var(--champagne);
+}
+.salta:focus { top: 1rem; }
+
+/* Testata e menu */
+.testata {
+  position: sticky; top: 0; z-index: 1100;
+  background: var(--champagne);
+  border-bottom: 2px solid var(--antique-gold);
+}
+.testata-riga { padding-block: 0.6rem; }
+.marchio {
+  font-family: var(--font-titoli); font-size: 1.35rem; font-weight: 700;
+  text-decoration: none;
+}
+.testata ul { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.testata li a {
+  display: block; padding: 0.5rem 0;
+  font-family: var(--font-titoli); font-weight: 600; text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.testata li a:hover, .testata [aria-current="page"] { border-color: var(--rich-wine); }
+
+/* Pulsanti e campi */
+.pulsante, button {
+  display: inline-block; padding: 0.7rem 1.2rem;
+  border: 2px solid var(--rich-wine); border-radius: 3px;
+  background: var(--rich-wine); color: var(--champagne);
+  font: 600 1rem/1.2 var(--font-titoli); text-decoration: none; cursor: pointer;
+}
+.pulsante:hover, button:hover { background: var(--wood-brown); border-color: var(--wood-brown); }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 2rem; }
+
+/* Home */
+.apertura { display: grid; gap: 2.5rem; padding-block: 2.5rem 3.5rem; }
+.introduzione { padding-block: 3rem 0; }
+.insegna { margin: 0; }
+.insegna img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  border: 6px solid var(--wood-brown); outline: 2px solid var(--antique-gold); outline-offset: -14px;
+}
+figcaption, .credito { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.45; }
+
+.fascia { padding-block: 3.5rem; background: var(--rich-wine); color: var(--champagne); }
+.fascia a { color: var(--champagne); }
+.fascia :focus-visible { outline-color: var(--champagne); }
+.racconto { display: grid; gap: 1.5rem; }
+.fonti li { margin-bottom: 0.5rem; }
+.fonti ul { padding-left: 1.2rem; max-width: 70ch; }
+
+/* Schede: la foto ha la forma di un arco di portico */
+.griglia { display: grid; gap: 3rem 2rem; margin-bottom: 2rem; }
+.scheda img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  background: var(--wood-brown);
+  border: 3px solid var(--antique-gold);
+  border-radius: 50% 50% 0 0;
+}
+.scheda h3 { margin: 1rem 0 0.25rem; }
+.scheda p { margin-bottom: 0.6rem; }
+.dettagli { font-family: var(--font-titoli); font-weight: 600; font-size: 0.9375rem; }
+.messaggio:empty { display: none; }
+.messaggio { font-family: var(--font-titoli); font-weight: 600; }
+
+.filtri { display: grid; gap: 1rem; align-items: end; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--antique-gold); }
+.filtri[hidden] { display: none; }
+.filtri label { font-family: var(--font-titoli); font-weight: 600; }
+.filtri select {
+  display: block; width: 100%; margin-top: 0.35rem; padding: 0.65rem;
+  border: 2px solid var(--espresso); border-radius: 3px;
+  background: var(--champagne); color: var(--espresso); font: 1rem var(--font-testo);
+}
+
+/* Itinerario */
+.percorso { display: grid; gap: 2.5rem; }
+.percorso > * { min-width: 0; }
+.tappe { margin: 0; padding: 0; list-style: none; }
+.tappe li { position: relative; padding: 0 0 1.75rem 3.5rem; }
+.tappe li:not(:last-child)::before {
+  content: ""; position: absolute; left: 1.15rem; top: 2.4rem; bottom: 0;
+  border-left: 2px solid var(--antique-gold);
+}
+.tappe h3 { margin-bottom: 0.25rem; padding-top: 0.35rem; }
+.tappe p { margin-bottom: 0.4rem; }
+.numero {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border: 2px solid var(--champagne); border-radius: 50%;
+  background: var(--rich-wine); color: var(--champagne);
+  font: 700 1rem/1 var(--font-titoli);
+}
+.tappe .numero { position: absolute; left: 0; top: 0; }
+#mappa { height: 26rem; border: 3px solid var(--antique-gold); background: var(--champagne); }
+#mappa[hidden] { display: none; }
+.leaflet-container { font-family: var(--font-testo); }
+.riquadro-mappa .nota { margin-top: 0.75rem; }
+
+.scelte { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.scelte button { border-color: var(--champagne); background: transparent; }
+.scelte button:hover { background: var(--wood-brown); border-color: var(--champagne); }
+.scelte button[aria-pressed="true"] { background: var(--champagne); color: var(--rich-wine); }
+
+.piede { padding-block: 1.5rem; border-top: 2px solid var(--antique-gold); font-size: 0.9375rem; }
+.piede p { margin-bottom: 0.25rem; }
+
+@media (min-width: 640px) {
+  .testata-riga { display: flex; align-items: center; justify-content: space-between; }
+  .griglia { grid-template-columns: repeat(2, 1fr); }
+  .filtri { grid-template-columns: repeat(3, 1fr); }
+  .filtri button { justify-self: start; }
+}
+@media (min-width: 900px) {
+  html { scroll-padding-top: 5rem; }
+  .apertura { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 4rem; }
+  .racconto { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+  .griglia { grid-template-columns: repeat(3, 1fr); }
+  .filtri { grid-template-columns: repeat(3, 1fr) auto; }
+  .percorso { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+  .riquadro-mappa { position: sticky; top: 5rem; align-self: start; }
+}
