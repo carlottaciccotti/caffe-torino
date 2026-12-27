@@ -28,11 +28,11 @@ Nel CSV tutti i valori sono testo. I formati descrivono il significato atteso.
 | `longitudine` | Numero decimale con il punto | `7.678984` |
 | `tappa` | Posizione nell'itinerario; vuoto se il locale non ne fa parte | `1` |
 | `wiki_titolo` | Titolo della voce di Wikipedia in italiano sul locale o sulla sua piazza | `Caffè Fiorio` |
-| `immagine` | Percorso dell'immagine; foto su Wikimedia Commons o illustrazione in `assets/` | `assets/stratta.svg` |
-| `immagine_alt` | Testo alternativo; vuoto per le illustrazioni decorative | `Tavolini e ombrelloni chiari davanti…` |
-| `immagine_autore` | Autore della foto; vuoto per le illustrazioni | `Jorge Franganillo` |
+| `immagine` | Indirizzo della foto su Wikimedia Commons o Flickr | `https://thumb.wikimedia.org/…` |
+| `immagine_alt` | Testo alternativo | `Tavolini e ombrelloni chiari davanti…` |
+| `immagine_autore` | Autore della foto | `Jorge Franganillo` |
 | `immagine_licenza` | Licenza della foto | `CC BY 2.0` |
-| `immagine_fonte` | Indirizzo della pagina su Wikimedia Commons | `https://commons.wikimedia.org/…` |
+| `immagine_fonte` | Indirizzo della pagina della foto su Wikimedia Commons o Flickr | `https://commons.wikimedia.org/…` |
 
 ### Zona
 
@@ -51,11 +51,11 @@ Dieci locali e cinque zone. Sei locali fanno parte dell'itinerario.
 
 ## Aggiornamento dei dati
 
-Chi cura il sito modifica le righe nel foglio Google, senza toccare il codice. Le illustrazioni nuove vanno invece aggiunte alla cartella `assets/`.
+Chi cura il sito modifica le righe nel foglio Google, senza toccare il codice.
 
 ## Che cosa mostra la pagina
 
-La pagina Atlante mostra una scheda per locale, con filtri per zona, periodo e specialità. Il periodo si ricava da `anno`. La pagina Itinerario mostra i locali con `tappa` compilata, in ordine. La Home mostra i primi tre locali. La sezione dei dati prevede quattro stati: caricamento, dati, nessun dato, errore.
+La pagina Atlante mostra una scheda per locale, con filtri per zona, periodo e specialità. Il periodo si ricava da `anno`. La pagina Itinerario mostra i locali con `tappa` compilata, in ordine. La Home mostra tutti i locali in una vetrina scorrevole. La sezione dei dati prevede quattro stati: caricamento, dati, nessun dato, errore.
 
 ## Fonti
 

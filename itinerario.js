@@ -2,9 +2,15 @@ const messaggio = document.getElementById("messaggio");
 const elencoTappe = document.getElementById("tappe");
 const mappa = document.getElementById("mappa");
 const messaggioMappa = document.getElementById("messaggio-mappa");
-const scelte = document.getElementById("scelte");
+const prossima = document.getElementById("prossima");
+const storiaFoto = document.getElementById("storia-foto");
 const messaggioWiki = document.getElementById("messaggio-wiki");
 const testoWiki = document.getElementById("testo-wiki");
+
+let tappe = [];
+let attiva = -1; // indice della tappa scelta
+let carta = null;
+const segnalini = [];
 
 // Distanza in metri tra due punti, in linea d'aria (formula dell'emisenoverso).
 function distanza(a, b) {
@@ -17,26 +23,59 @@ function distanza(a, b) {
   return 2 * 6371000 * Math.asin(Math.sqrt(h));
 }
 
-function creaTappa(tappa, indice, tappe) {
+function creaTappa(tappa, indice) {
   const voce = document.createElement("li");
+  const titolo = crea("h3");
+  const pulsante = crea("button", "tappa-nome", tappa.nome);
+  pulsante.type = "button";
+  pulsante.addEventListener("click", () => scegliTappa(indice));
+  titolo.append(pulsante);
+
   voce.append(
     crea("span", "numero", String(indice + 1)),
-    crea("h3", "", tappa.nome),
+    titolo,
     crea("p", "dettagli", tappa.indirizzo),
     crea("p", "", `Da provare: ${tappa.specialita}`)
   );
-  const prossima = tappe[indice + 1];
-  if (prossima) {
-    const metri = Math.max(10, Math.round(distanza(tappa, prossima) / 10) * 10);
+  const successiva = tappe[indice + 1];
+  if (successiva) {
+    const metri = Math.max(10, Math.round(distanza(tappa, successiva) / 10) * 10);
     voce.append(crea("p", "nota", `Prossima tappa a circa ${metri} m`));
   }
   return voce;
 }
 
-function mostraMappa(tappe) {
+// Un solo punto da cui passa la scelta: elenco, mappa, foto e storia
+// restano sempre sulla stessa tappa.
+function scegliTappa(indice) {
+  attiva = indice;
+  const tappa = tappe[indice];
+
+  [...elencoTappe.children].forEach((voce, i) => {
+    voce.classList.toggle("attiva", i === indice);
+    voce.querySelector("button").setAttribute("aria-pressed", String(i === indice));
+  });
+  prossima.textContent = indice < tappe.length - 1 ? "Vai alla prossima tappa" : "Ricomincia la passeggiata";
+
+  segnalini.forEach((segnalino, i) => {
+    segnalino.getElement()?.classList.toggle("attivo", i === indice);
+    segnalino.setZIndexOffset(i === indice ? 1000 : 0);
+  });
+  if (carta) {
+    carta.flyTo([Number(tappa.latitudine), Number(tappa.longitudine)], 17, { duration: 1.4, animate: !menoMovimento });
+  }
+
+  const foto = storiaFoto.querySelector("img");
+  foto.src = tappa.immagine;
+  foto.alt = tappa.immagine_alt || "";
+  storiaFoto.hidden = false;
+  mostraStoria(tappa);
+}
+
+function mostraMappa() {
   try {
     const punti = tappe.map((t) => [Number(t.latitudine), Number(t.longitudine)]);
-    const carta = L.map(mappa, { scrollWheelZoom: false });
+    carta = L.map(mappa, { scrollWheelZoom: false });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -46,13 +85,14 @@ function mostraMappa(tappe) {
     L.polyline(punti, { color: stile.getPropertyValue("--vinaccia").trim(), weight: 3, dashArray: "6 8" }).addTo(carta);
     tappe.forEach((tappa, indice) => {
       const icona = L.divIcon({ className: "numero", html: String(indice + 1), iconSize: [38, 38] });
-      L.marker(punti[indice], { icon: icona, title: tappa.nome, alt: `Tappa ${indice + 1}: ${tappa.nome}` })
-        .bindPopup(crea("strong", "", tappa.nome))
-        .addTo(carta);
+      const segnalino = L.marker(punti[indice], { icon: icona, title: tappa.nome, alt: `Tappa ${indice + 1}: ${tappa.nome}` });
+      segnalino.on("click", () => scegliTappa(indice)).addTo(carta);
+      segnalini.push(segnalino);
     });
     carta.fitBounds(punti, { padding: [35, 35] });
   } catch (errore) {
     console.error(errore);
+    carta = null;
     mappa.hidden = true;
     messaggioMappa.textContent = "La mappa non è disponibile. Puoi seguire l’elenco delle tappe.";
   }
@@ -94,7 +134,7 @@ async function mostraStoria(tappa) {
     licenza.href = "https://creativecommons.org/licenses/by-sa/4.0/deed.it";
     fonte.append(link, ", estratto, licenza ", licenza);
 
-    testoWiki.replaceChildren(crea("h3", "", tappa.nome), ...righe.map((riga) => crea("p", "", riga)), fonte);
+    testoWiki.replaceChildren(crea("h3", "", tappa.nome), ...righe.map((riga) => crea("p", "", riga)), fonte, creaCredito(tappa));
     messaggioWiki.textContent = "";
   } catch (errore) {
     if (richiesta !== ultimaRichiesta) return;
@@ -103,25 +143,10 @@ async function mostraStoria(tappa) {
   }
 }
 
-function preparaStorie(tappe) {
-  const pulsanti = tappe.filter((tappa) => tappa.wiki_titolo).map((tappa) => {
-    const pulsante = crea("button", "", tappa.nome);
-    pulsante.type = "button";
-    pulsante.setAttribute("aria-pressed", "false");
-    pulsante.addEventListener("click", () => {
-      pulsanti.forEach((altro) => altro.setAttribute("aria-pressed", String(altro === pulsante)));
-      mostraStoria(tappa);
-    });
-    return pulsante;
-  });
-  scelte.replaceChildren(...pulsanti);
-  if (pulsanti.length > 0) pulsanti[0].click();
-}
-
 async function avvia() {
   try {
     const locali = await caricaLocali();
-    const tappe = locali.filter((l) => l.tappa).sort((a, b) => a.tappa - b.tappa);
+    tappe = locali.filter((l) => l.tappa).sort((a, b) => a.tappa - b.tappa);
     if (tappe.length === 0) {
       messaggio.textContent = "La passeggiata non ha ancora tappe.";
       messaggioMappa.textContent = "La mappa comparirà quando ci saranno le tappe.";
@@ -131,8 +156,9 @@ async function avvia() {
     }
     elencoTappe.replaceChildren(...tappe.map(creaTappa));
     messaggio.textContent = "";
-    mostraMappa(tappe);
-    preparaStorie(tappe);
+    messaggioWiki.textContent = "Scegli una tappa per leggere la sua storia.";
+    prossima.hidden = false;
+    mostraMappa();
   } catch (errore) {
     console.error(errore);
     messaggio.textContent = "Le tappe non si sono caricate. Riprova tra qualche minuto.";
@@ -141,5 +167,7 @@ async function avvia() {
     mappa.hidden = true;
   }
 }
+
+prossima.addEventListener("click", () => scegliTappa((attiva + 1) % tappe.length));
 
 avvia();

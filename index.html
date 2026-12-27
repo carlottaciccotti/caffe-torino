@@ -25,20 +25,21 @@
   </header>
 
   <main id="contenuto" tabindex="-1">
-    <section class="contenitore apertura">
-      <div>
+    <section class="sala" id="sala">
+      <img class="sala-foto" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1280px-Baratti_%26_Milano_in_Turino.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1280px-Baratti_%26_Milano_in_Turino.jpg 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1920px-Baratti_%26_Milano_in_Turino.jpg 1920w" sizes="100vw" width="1280" height="960" alt="Sala di Baratti &amp; Milano con lampadari di cristallo, pareti in legno scuro e tavoli con sedie rosse">
+      <img class="sala-foto sala-luce" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1280px-Baratti_%26_Milano_in_Turino.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1280px-Baratti_%26_Milano_in_Turino.jpg 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1920px-Baratti_%26_Milano_in_Turino.jpg 1920w" sizes="100vw" width="1280" height="960" alt="">
+      <div class="sala-testo contenitore">
         <h1>Torino, un tavolino alla volta</h1>
-        <hr class="filetto corto">
         <p class="guida">Scopri i caffè storici e i bar tipici di Torino, un viaggio tra tradizione, cultura e sapori che raccontano la città.</p>
-        <p><a class="pulsante" href="atlante.html">Esplora l’Atlante <svg class="freccia" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6H22M17 1l5 5-5 5"/></svg></a></p>
+        <p class="azioni">
+          <a class="pulsante" href="atlante.html">Esplora l’Atlante <svg class="freccia" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6H22M17 1l5 5-5 5"/></svg></a>
+          <button class="lampadari" id="lampadari" type="button" aria-pressed="false">Accendi i lampadari</button>
+        </p>
       </div>
-      <figure class="foto-apertura">
-        <div class="cornice"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baratti_%26_Milano_in_Turino.jpg/1280px-Baratti_%26_Milano_in_Turino.jpg" alt="Sala di un caffè storico con lampadari di cristallo, pareti in legno scuro e tavoli con sedie rosse" width="1280" height="960"></div>
-        <figcaption>La sala di Baratti &amp; Milano. Foto: <a href="https://commons.wikimedia.org/wiki/File:Baratti_%26_Milano_in_Turino.jpg">Salvatore Costa</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.it">CC BY-SA 2.0</a></figcaption>
-      </figure>
+      <div class="tenda tenda-sinistra" aria-hidden="true"></div>
+      <div class="tenda tenda-destra" aria-hidden="true"></div>
+      <p class="sala-credito">Baratti &amp; Milano. Foto: <a href="https://commons.wikimedia.org/wiki/File:Baratti_%26_Milano_in_Turino.jpg">Salvatore Costa</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.it">CC BY-SA 2.0</a></p>
     </section>
-
-    <hr class="contenitore filetto">
 
     <section class="contenitore ingressi">
       <a class="cornice ingresso" href="atlante.html">
@@ -53,33 +54,63 @@
       </a>
     </section>
 
-    <hr class="contenitore filetto">
+    <hr class="contenitore ornamento">
 
-    <section class="contenitore sezione racconto">
-      <h2>Politica, cioccolato e portici</h2>
-      <div>
-        <p>Nel Settecento i caffè di Torino erano già luoghi per leggere, discutere e incontrarsi. Al Bicerin apre nel 1763, Fiorio nel 1780: il primo davanti a un santuario, il secondo sotto i portici di via Po.</p>
-        <p>Nell’Ottocento ai tavolini si parla di politica. Fiorio è il ritrovo dei nobili, il San Carlo quello degli intellettuali e dei patrioti del Risorgimento.</p>
-        <p>Ogni locale lascia anche qualcosa da assaggiare: il bicerin, il gelato al gianduia, il tramezzino, il Pinguino.</p>
+    <section class="contenitore bicerin" id="bicerin">
+      <div class="bicerin-bicchiere">
+        <svg viewBox="0 0 300 400" role="img" aria-label="Un bicerin che si riempie di cioccolata, caffè e crema di latte">
+          <defs><clipPath id="calice"><path d="M62 30H238L226 232Q222 290 150 290Q78 290 74 232Z"/></clipPath></defs>
+          <ellipse cx="150" cy="372" rx="128" ry="16" class="piattino"/>
+          <path d="M141 288h18v58h-18z" class="vetro"/><ellipse cx="150" cy="352" rx="58" ry="9" class="vetro"/>
+          <g clip-path="url(#calice)">
+            <rect class="strato cioccolata" x="50" y="196" width="200" height="96"/>
+            <rect class="strato espresso" x="50" y="126" width="200" height="71"/>
+            <rect class="strato crema" x="50" y="58" width="200" height="69"/>
+            <path d="M88 30l10 200" class="riflesso"/>
+          </g>
+          <path d="M62 30H238L226 232Q222 290 150 290Q78 290 74 232Z" class="bordo"/>
+          <g class="fumo"><path d="M118 20q-12-14 0-28t0-28"/><path d="M150 14q-12-14 0-28t0-28"/><path d="M182 20q-12-14 0-28t0-28"/></g>
+        </svg>
+      </div>
+      <div class="bicerin-storia">
+        <h2>Tre strati, una città</h2>
+        <article class="strato-testo">
+          <h3>Prima la cioccolata</h3>
+          <p>Sta sul fondo, densa e scura. A Torino diventa anche gianduiotto, bonbon e gelato: la ritrovi da Baratti &amp; Milano, da Stratta e nel gianduia di Fiorio.</p>
+        </article>
+        <article class="strato-testo">
+          <h3>Poi il caffè</h3>
+          <p>Attorno alla tazzina si discute. Nell’Ottocento Fiorio è il ritrovo dei nobili, il San Carlo quello degli intellettuali e dei patrioti del Risorgimento.</p>
+        </article>
+        <article class="strato-testo">
+          <h3>Infine la crema di latte</h3>
+          <p>Chiude il bicchierino, che in piemontese si dice bicerin. Dà il nome al locale aperto nel 1763 davanti al santuario della Consolata. Regola torinese: non si mescola.</p>
+          <p><a href="atlante.html#locale-1">Entra Al Bicerin</a></p>
+        </article>
       </div>
     </section>
 
-    <hr class="contenitore filetto">
+    <hr class="contenitore ornamento">
 
-    <section class="contenitore sezione">
-      <h2>Tre locali da cui cominciare</h2>
-      <p class="messaggio" id="messaggio" role="status">Caricamento dei locali…</p>
-      <div class="griglia" id="griglia"></div>
-      <p><a href="atlante.html">Vedi tutti i locali nell’Atlante</a></p>
+    <section class="sezione">
+      <div class="contenitore testa-vetrina">
+        <h2>Passa da un tavolino all’altro</h2>
+        <div class="vetrina-comandi" id="comandi" hidden>
+          <button type="button" id="indietro" aria-label="Locali precedenti"><svg class="freccia" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6H22M17 1l5 5-5 5"/></svg></button>
+          <button type="button" id="avanti" aria-label="Locali successivi"><svg class="freccia" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6H22M17 1l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <p class="contenitore messaggio" id="messaggio" role="status">Caricamento dei locali…</p>
+      <div class="vetrina" id="vetrina"></div>
     </section>
 
-    <hr class="contenitore filetto">
+    <hr class="contenitore ornamento">
 
     <section class="contenitore sezione fonti" id="fonti">
       <h2>Fonti e licenze</h2>
       <ul>
-        <li><strong>Fotografie:</strong> Wikimedia Commons. Autore e licenza sono indicati sotto ogni foto; le foto sono ritagliate dalla pagina.</li>
-        <li><strong>Illustrazioni:</strong> disegni dei locali, icone e cornici originali, realizzati per questo progetto. Il panorama di Torino è ricavato dalla bozza grafica del progetto.</li>
+        <li><strong>Fotografie:</strong> Wikimedia Commons e Flickr. Autore e licenza sono indicati accanto a ogni foto o nella scheda del locale; le foto sono ritagliate dalla pagina. Quelle CC BY-NC-SA sono usate senza scopo di lucro.</li>
+        <li><strong>Illustrazioni:</strong> bicerin, icone, cornici e ornamenti sono originali, realizzati per questo progetto. Il panorama di Torino è ricavato dalla bozza grafica del progetto.</li>
         <li><strong>Testi di approfondimento:</strong> <a href="https://it.wikipedia.org/">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.</li>
         <li><strong>Mappa e coordinate:</strong> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, licenza ODbL.</li>
         <li><strong>Date e indirizzi:</strong> confrontati tra Turismo Torino, Italia.it, Gambero Rosso, Guida Torino e Wikipedia.</li>

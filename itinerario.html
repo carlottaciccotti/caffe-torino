@@ -41,19 +41,18 @@
         <h2>La mappa</h2>
         <p class="messaggio" id="messaggio-mappa" role="status"></p>
         <div class="cornice"><div id="mappa" role="region" aria-label="Mappa delle tappe"></div></div>
-        <p class="nota">La linea unisce le tappe in modo indicativo e non segue le strade. Le distanze sono in linea d’aria.</p>
+        <button type="button" id="prossima" hidden>Comincia la passeggiata</button>
+        <p class="nota">Scegli una tappa dall’elenco o dalla mappa. La linea è indicativa e non segue le strade; le distanze sono in linea d’aria.</p>
       </div>
     </section>
 
-    <hr class="contenitore filetto">
+    <hr class="contenitore ornamento">
 
-    <section class="contenitore sezione" id="approfondimento">
+    <section class="contenitore sezione" id="storia">
       <div class="racconto">
+        <div class="cornice storia-foto" id="storia-foto" hidden><img alt="" width="960" height="768"></div>
         <div>
-          <h2>La storia di ogni tappa</h2>
-          <div class="scelte" id="scelte" role="group" aria-label="Scegli una tappa"></div>
-        </div>
-        <div>
+          <h2>La storia della tappa</h2>
           <p class="messaggio" id="messaggio-wiki" role="status">Le storie compaiono dopo il caricamento delle tappe.</p>
           <div id="testo-wiki"></div>
         </div>

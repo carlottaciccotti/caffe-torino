@@ -23,3 +23,10 @@ Strumenti: ChatGPT (GPT-6 Luna) per l'idea iniziale; Claude (Opus 5.6) per il pr
 - **Che cosa ho usato:** i colori letti dalla bozza (crema, vinaccia, espresso, oro, bronzo), la sua struttura per l'apertura della Home e il suo panorama di Torino.
 - **Che cosa è stato modificato o scartato:** eliminati la palette Champagne, le fasce scure e le immagini ad arco; aggiunti cornici con angoli rientranti, filetti con il rombo e due riquadri d'ingresso; al posto della foto della bozza c'è una foto reale di Baratti & Milano con licenza libera; aggiornata la moodboard.
 - **Come è stato verificato:** ripetute le prove a 375, 768 e 1280 px, gli stati dei dati, gli errori simulati di mappa e Wikipedia e la navigazione con Tab.
+
+## Sessione 4
+- **Che cosa ho chiesto:** foto vere per tutti i locali, separatori più belli, più interazione e un primo impatto forte.
+- **Che cosa ho usato:** foto con licenza libera trovate su Wikimedia Commons e Flickr; solo HTML, CSS e JavaScript, senza nuove librerie.
+- **Che cosa è stato modificato o scartato:** aggiunti la sala con le tende che si aprono e la luce che segue il puntatore, il bicerin che si riempie scorrendo, la vetrina, la scheda grande, la scelta a caso e la passeggiata guidata sulla mappa; i filetti con il rombo sono diventati ornamenti Liberty; eliminate le illustrazioni dei locali. Scartate le foto senza licenza libera e una locandina di Platti, perché l'autore del disegno non è indicato.
+- **Come è stato verificato:** prove a 375, 768 e 1280 px; filtri, schede, tasto Esc, link diretti e tappe provati uno per uno; stati dei dati ed errori simulati; animazioni ridotte per chi lo chiede nelle impostazioni del dispositivo.
+- **Problemi e soluzioni:** di Caffè Elena non c'è una foto libera del locale: si vede la sua piazza, e il credito lo dice. Sul telefono il titolo si leggeva male sul lampadario: scurito lo sfondo sotto il testo.

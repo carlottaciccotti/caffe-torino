@@ -47,34 +47,45 @@ function crea(tag, classe, testo) {
 
 function creaScheda(locale) {
   const scheda = crea("article", "scheda");
+  scheda.style.viewTransitionName = `locale-${locale.id}`;
 
-  if (locale.immagine) {
-    const immagine = document.createElement("img");
-    immagine.alt = locale.immagine_alt || "";
-    immagine.width = 960;
-    immagine.height = 960;
-    immagine.loading = "lazy";
-    immagine.src = locale.immagine;
-    const cornice = crea("div", "cornice");
-    cornice.append(immagine);
-    scheda.append(cornice);
-  }
+  const cornice = crea("div", "cornice");
+  cornice.append(creaFoto(locale));
+
+  // Il link apre la scheda grande nell'Atlante e copre tutta la scheda.
+  const titolo = crea("h3");
+  const link = crea("a", "", locale.nome);
+  link.href = `atlante.html#locale-${locale.id}`;
+  titolo.append(link);
 
   scheda.append(
-    crea("h3", "", locale.nome),
+    cornice,
+    titolo,
     crea("p", "dettagli", `Dal ${locale.anno}, ${locale.zona}`),
-    crea("p", "", locale.descrizione),
     crea("p", "", `Da provare: ${locale.specialita}`),
-    crea("p", "", locale.indirizzo)
+    creaCredito(locale)
   );
-
-  // Sotto le foto di altri compaiono autore, licenza e fonte.
-  if (locale.immagine_fonte) {
-    const credito = crea("p", "credito", "Foto: ");
-    const link = crea("a", "", locale.immagine_autore);
-    link.href = locale.immagine_fonte;
-    credito.append(link, `, ${locale.immagine_licenza}`);
-    scheda.append(credito);
-  }
   return scheda;
 }
+
+function creaFoto(locale) {
+  const immagine = document.createElement("img");
+  immagine.alt = locale.immagine_alt || "";
+  immagine.width = 960;
+  immagine.height = 768;
+  immagine.loading = "lazy";
+  immagine.src = locale.immagine;
+  return immagine;
+}
+
+// Autore, licenza e fonte accanto a ogni foto.
+function creaCredito(locale) {
+  const credito = crea("p", "credito", "Foto: ");
+  const link = crea("a", "", locale.immagine_autore);
+  link.href = locale.immagine_fonte;
+  credito.append(link, `, ${locale.immagine_licenza}`);
+  return credito;
+}
+
+// Vero se la persona ha chiesto al sistema di ridurre le animazioni.
+const menoMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;

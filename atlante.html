@@ -37,10 +37,24 @@
         <label>Periodo <select id="filtro-periodo"><option value="">Tutti</option></select></label>
         <label>Specialità <select id="filtro-specialita"><option value="">Tutte</option></select></label>
         <button type="reset">Azzera i filtri</button>
+        <button type="button" class="contorno" id="sorpresa">Scegli tu per me</button>
       </form>
       <p class="messaggio" id="messaggio" role="status">Caricamento dei locali…</p>
       <div class="griglia" id="griglia"></div>
     </section>
+
+    <dialog class="scheda-grande" id="scheda-grande" aria-labelledby="titolo-scheda">
+      <div class="scheda-grande-foto"><img id="foto-scheda" alt="" width="960" height="960"></div>
+      <div class="scheda-grande-testo">
+        <h2 id="titolo-scheda"></h2>
+        <div id="testo-scheda"></div>
+        <div class="scheda-grande-comandi">
+          <button type="button" class="contorno" id="scheda-indietro">Precedente</button>
+          <button type="button" class="contorno" id="scheda-avanti">Successivo</button>
+          <button type="button" id="scheda-chiudi">Chiudi</button>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="piede">
